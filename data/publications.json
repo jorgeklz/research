@@ -1,6 +1,30 @@
 {
-  "updated": "2026-10-18",
+  "updated": "2026-11-29",
   "items": [
+    {
+      "id": "risei2026-datamining-ml-book",
+      "doi": "10.63624/risei.book-978-9907-817-51-5",
+      "title": "Minería de datos y aprendizaje automático: fundamentos y ejercicios",
+      "authors": [
+        "Jorge Parraga-Alava",
+        "Jorge Rodas-Silva",
+        "Jesennia Cárdenas-Cobo"
+      ],
+      "venue": "Ediciones RISEI",
+      "type": "book",
+      "year": 2026,
+      "date": "2026-11-29",
+      "openAccess": true,
+      "postId": "post-risei2026-datamining-ml-book",
+      "topics": [
+        "data-mining",
+        "machine-learning",
+        "agriculture",
+        "education"
+      ],
+      "citations": 0,
+      "scholarCitations": 0
+    },
     {
       "id": "dai2026-llm-helmet",
       "doi": "10.1007/s44163-026-02501-8",

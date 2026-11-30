@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "post-risei2026-datamining-ml-book",
+      "date": "2026-11-29",
+      "type": "book",
+      "doi": "10.63624/risei.book-978-9907-817-51-5",
+      "auto": false,
+      "topics": [
+        "data-mining",
+        "machine-learning",
+        "agriculture",
+        "education"
+      ],
+      "title": {
+        "en": "New book: Data Mining and Machine Learning, Fundamentals and Exercises",
+        "es": "Nuevo libro: Minería de datos y aprendizaje automático, fundamentos y ejercicios"
+      },
+      "summary": {
+        "en": "Presenting an open access book from Ediciones RISEI that teaches data mining and machine learning with real Ecuadorian agricultural data.",
+        "es": "Presento un libro de acceso abierto de Ediciones RISEI que enseña minería de datos y aprendizaje automático con datos agropecuarios reales de Ecuador."
+      },
+      "body": {
+        "en": "I am happy to present a new book: **Minería de datos y aprendizaje automático: fundamentos y ejercicios** (Data Mining and Machine Learning: Fundamentals and Exercises), published on November 29, 2026 by Ediciones RISEI. I wrote it with **Jorge Rodas-Silva** and **Jesennia Cárdenas-Cobo**, and it belongs to the collection Ciencia, Tecnología e Investigación: Posgrado UNEMI 2026.\n\nThe idea starts from a simple observation. Algorithms are often taught as abstract mathematics, and students find it hard to see how they work on a real productive problem. We wanted to reduce that gap. For that reason the examples use real Ecuadorian agricultural data: **rice yield**, **cacao quality** and **banana diseases**.\n\nThe book has a teaching focus. Each topic goes from the fundamentals to step-by-step calculations, with analogies, exercises and open source tools, all of it shaped by years of classroom experience. The path covers building, training and deploying models, and then interpreting them with **explainable** methods.\n\nIt also carries a point of view. Artificial intelligence delivers more ethical and social value when it solves problems of our own environment, and innovation does not require proprietary software or elite infrastructure. The book is written in Spanish for students, researchers and professionals, and it is free to read and share under a CC BY 4.0 license.\n\nYou can read it online or download the PDF from the Ediciones RISEI catalog, with the links below.",
+        "es": "Me alegra presentar un nuevo libro: **Minería de datos y aprendizaje automático: fundamentos y ejercicios**, publicado el 29 de noviembre de 2026 por Ediciones RISEI. Lo escribí junto con **Jorge Rodas-Silva** y **Jesennia Cárdenas-Cobo**, y forma parte de la colección Ciencia, Tecnología e Investigación: Posgrado UNEMI 2026.\n\nLa idea parte de una observación sencilla. Los algoritmos suelen enseñarse como matemática abstracta, y al estudiante le cuesta ver cómo funcionan sobre un problema productivo real. Quisimos reducir esa distancia. Por eso los ejemplos usan datos agropecuarios reales de Ecuador: el **rendimiento del arroz**, la **calidad del cacao** y las **enfermedades del banano**.\n\nEl libro tiene un enfoque pedagógico. Cada tema va de los fundamentos a los cálculos paso a paso, con analogías, ejercicios y herramientas de código abierto, todo moldeado por años de docencia. El recorrido cubre la construcción, el entrenamiento y el despliegue de modelos, y luego su interpretación con métodos **explicables**.\n\nTambién tiene una postura. La inteligencia artificial aporta más valor ético y social cuando resuelve problemas de nuestro propio entorno, y la innovación no exige software propietario ni infraestructura de élite. Está escrito en español para estudiantes, investigadores y profesionales, y se puede leer y compartir libremente bajo licencia CC BY 4.0.\n\nPuedes leerlo en línea o descargar el PDF desde el catálogo de Ediciones RISEI, con los enlaces de abajo."
+      },
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.63624/risei.book-978-9907-817-51-5"
+        },
+        {
+          "label": "Ediciones RISEI",
+          "url": "https://editorial.risei.org/index.php/risei/catalog/book/180"
+        },
+        {
+          "label": "PDF (open access)",
+          "url": "https://editorial.risei.org/index.php/risei/catalog/view/180/412/2862"
+        }
+      ]
+    },
+    {
       "id": "post-dai2026-llm-helmet",
       "date": "2026-10-17",
       "type": "paper",

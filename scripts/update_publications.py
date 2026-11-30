@@ -126,7 +126,7 @@ def fetch_crossref(doi):
             year = parts[0][0]
             break
     cr_type = msg.get("type", "")
-    ptype = "journal" if cr_type == "journal-article" else "conference" if "proceedings" in cr_type or "conference" in cr_type else "other"
+    ptype = "journal" if cr_type == "journal-article" else "conference" if "proceedings" in cr_type or "conference" in cr_type else "book" if cr_type in ("book", "monograph", "edited-book", "reference-book") else "other"
     return {
         "title": strip_jats((msg.get("title") or [""])[0]),
         "authors": authors,
@@ -204,8 +204,8 @@ def generate_post_fallback(pub):
     excerpt = (abstract[:600] + "…") if len(abstract) > 600 else abstract
     venue = pub.get("venue", "")
     year = pub.get("year", "")
-    kind_en = "journal article" if pub.get("type") == "journal" else "conference paper" if pub.get("type") == "conference" else "publication"
-    kind_es = "artículo de revista" if pub.get("type") == "journal" else "ponencia de congreso" if pub.get("type") == "conference" else "publicación"
+    kind_en = "journal article" if pub.get("type") == "journal" else "conference paper" if pub.get("type") == "conference" else "book" if pub.get("type") == "book" else "publication"
+    kind_es = "artículo de revista" if pub.get("type") == "journal" else "ponencia de congreso" if pub.get("type") == "conference" else "libro" if pub.get("type") == "book" else "publicación"
     en = (
         f"This is a new {kind_en}"
         + (f", published in *{venue}*" if venue else "")
@@ -285,7 +285,7 @@ def main():
             "title": meta.get("title") or w["title"],
             "authors": meta.get("authors") or ["Jorge Parraga-Alava"],
             "venue": meta.get("venue") or "",
-            "type": meta.get("type") if meta.get("type") in ("journal", "conference") else (
+            "type": meta.get("type") if meta.get("type") in ("journal", "conference", "book") else (
                 "journal" if w.get("orcid_type") == "journal-article" else "conference"
             ),
             "year": meta.get("year") or w.get("year") or datetime.date.today().year,

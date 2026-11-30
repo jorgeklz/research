@@ -74,10 +74,10 @@
 
   const T = {
     en: {
-      journal: "Journal", conference: "Conference", software: "Software", book: "Book chapter",
+      journal: "Journal", conference: "Conference", software: "Software", book: "Book",
       paper: "New paper", news: "Posts",
       readMore: "Read the post", cite: "BibTeX", copied: "BibTeX copied", doi: "DOI",
-      openAccess: "Open access", all: "All", post: "Post", aboutPaper: "About the paper", readPaper: "Read the paper",
+      openAccess: "Open access", all: "All", post: "Post", aboutPaper: "About the paper", readPaper: "Read the paper", aboutBook: "About the book", readBook: "Read the book",
       readOriginalPaper: "Read the original paper",
       postLink: "Explanatory post", article: "Article", minRead: "min read", cvEdu: "Education", cvExp: "Academic experience", cvAwards: "Awards & recognition", cvBackground: "Background",
       cvProjects: "Research projects", projResearch: "Research projects", projSoftware: "Software",
@@ -130,10 +130,10 @@
       chartOa: "Open Access"
     },
     es: {
-      journal: "Revista", conference: "Congreso", software: "Software", book: "Capítulo de libro",
+      journal: "Revista", conference: "Congreso", software: "Software", book: "Libro",
       paper: "Nuevo artículo", news: "Posts",
       readMore: "Leer el post", cite: "BibTeX", copied: "BibTeX copiado", doi: "DOI",
-      openAccess: "Acceso abierto", all: "Todas", post: "Post", aboutPaper: "Sobre el artículo", readPaper: "Leer el paper",
+      openAccess: "Acceso abierto", all: "Todas", post: "Post", aboutPaper: "Sobre el artículo", readPaper: "Leer el paper", aboutBook: "Sobre el libro", readBook: "Leer el libro",
       readOriginalPaper: "Leer el paper original",
       postLink: "Post explicativo de la publicación", article: "Artículo", minRead: "min de lectura", cvEdu: "Educación", cvExp: "Experiencia académica", cvAwards: "Premios y reconocimientos", cvBackground: "Formación",
       cvProjects: "Proyectos de investigación", projResearch: "Proyectos de investigación", projSoftware: "Software",
@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 138;
+  const VER = 139;
   const fetchJSON = (name) => fetch(`${ROOT}/data/${name}.json?v=${VER}`).then((r) => {
     if (!r.ok) throw new Error(name + ": " + r.status); return r.json();
   });
@@ -226,6 +226,7 @@
     whatsapp: svg('<path d="M3 21l1.4-4.4A8 8 0 1 1 8.6 19.6 8 8 0 0 1 3 21Z"/><path d="M8.7 8.4c.3 0 .5.35.6.6l.5 1.35c.05.15.05.3-.05.45l-.45.6c-.1.15-.1.3 0 .45.35.6.85 1.2 1.4 1.65.55.45 1.15.8 1.75 1.05.15.05.3.05.4-.05l.55-.55c.15-.15.3-.15.45-.1l1.3.55c.25.1.55.3.55.6 0 .6-.4 1.2-.95 1.4-.6.25-1.3.3-2.15 0a7.2 7.2 0 0 1-2.9-1.85 7.2 7.2 0 0 1-1.85-2.9c-.3-.85-.25-1.55 0-2.15.2-.55.8-.95 1.4-.95Z"/>', 13),
     tJournal: svg('<path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2V5Z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2V5Z"/>', 13),
     tConf: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/><polyline points="8.5 11 11 8.5 13 10.5 16 7"/>', 13),
+    tBook: svg('<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><line x1="9" y1="8" x2="14" y2="8"/>', 13),
     tSoft: svg('<polyline points="9 8 5 12 9 16"/><polyline points="15 8 19 12 15 16"/>', 13),
     // metric icons
     mPub: svg('<path d="M4 4h9l3 3v13H4z"/><path d="M13 4v3h3"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="12" y2="16"/>'),
@@ -307,8 +308,8 @@
 
   function bibtex(p) {
     const key = (p.authors && p.authors[0] || "ref").split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, "") + (p.year || "");
-    const kind = p.type === "journal" ? "article" : "inproceedings";
-    const field = p.type === "journal" ? "journal" : "booktitle";
+    const kind = p.type === "book" ? "book" : p.type === "journal" ? "article" : "inproceedings";
+    const field = p.type === "book" ? "publisher" : p.type === "journal" ? "journal" : "booktitle";
     const L = [`@${kind}{${key},`, `  author    = {${(p.authors || []).join(" and ")}},`,
       `  title     = {${p.title}},`, `  ${field} = {${p.venue || ""}},`, `  year      = {${p.year || ""}},`];
     if (p.pages) L.push(`  pages     = {${p.pages}},`);
@@ -366,7 +367,7 @@
         const ct = m["container-title"] || [];
         const venueName = stripJats(ct[0] || "");
         const venueLooksLikeConference = /conference|proceedings|symposium|workshop|congress|congreso/i.test(venueName);
-        let type = m.type === "journal-article" ? "journal" : /proceed|conf/.test(m.type || "") ? "conference" : "other";
+        let type = m.type === "journal-article" ? "journal" : /proceed|conf/.test(m.type || "") ? "conference" : /^(book|monograph|edited-book|reference-book)$/.test(m.type || "") ? "book" : "other";
         if (venueLooksLikeConference) type = "conference";
         return {
           title: stripJats((m.title || [""])[0]), authors, venue: venueName, year,
@@ -459,7 +460,7 @@
     return {
       auto: true, doi,
       date: (meta.year ? meta.year + "-01-01" : new Date().toISOString().slice(0, 10)),
-      type: meta.type === "conference" ? "conference" : meta.type === "software" ? "software" : "journal",
+      type: meta.type === "conference" ? "conference" : meta.type === "software" ? "software" : meta.type === "book" ? "book" : "journal",
       title: { en: meta.title, es: meta.title },
       summary: {
         en: `New publication${venue ? " in " + venue : ""}${meta.year ? " (" + meta.year + ")" : ""}.`,
@@ -544,7 +545,9 @@
     let title = esc(p.title || "").trim();
     if (title && !/[.?!]$/.test(title)) title += ".";
     let venue = "";
-    if (p.type === "conference") {
+    if (p.type === "book") {
+      if (p.venue) venue = ` ${esc(p.venue)}.`;
+    } else if (p.type === "conference") {
       if (p.venue) venue = ` ${LANG === "es" ? "En" : "In"} <em>${esc(p.venue)}</em>${p.pages ? ` (pp. ${esc(p.pages)})` : ""}.`;
     } else if (p.venue) {
       const volIssue = p.volume ? `, <em>${esc(p.volume)}</em>${p.issue ? `(${esc(p.issue)})` : ""}` : "";
@@ -609,7 +612,8 @@ ${refsHtml}
   const PUB_ICO = {
     journal: svg('<path d="M6 2h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M15 2v5h5"/><line x1="9" y1="13" x2="16" y2="13"/><line x1="9" y1="17" x2="14" y2="17"/>', 14),
     conference: svg('<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/>', 14),
-    software: svg('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>', 14)
+    software: svg('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>', 14),
+    book: svg('<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><line x1="9" y1="8" x2="14" y2="8"/>', 14)
   };
   function pubRow(p, byId) {
     const el = document.createElement("div");
@@ -819,7 +823,7 @@ ${refsHtml}
         el.id = id; el.className = "pub-menu"; el.setAttribute("aria-label", label);
         el.innerHTML = opts; bar.appendChild(el); return el;
       };
-      typeSel = mk("pub-type-select", T.typeLabel, `<option value="all">${T.allTypes}</option><option value="journal">${T.journal}</option><option value="conference">${T.conference}</option>`);
+      typeSel = mk("pub-type-select", T.typeLabel, `<option value="all">${T.allTypes}</option><option value="journal">${T.journal}</option><option value="conference">${T.conference}</option><option value="book">${T.book}</option>`);
       yearSel = mk("pub-year-select", T.yearLabel, `<option value="all">${T.allYears}</option>`);
       qSel = mk("pub-quart-select", T.quartileLabel, `<option value="all">${T.allQuartiles}</option>`);
       sortSelect = mk("pub-sort-select", T.sortLabel, `<option value="recent">${T.sortRecent}</option><option value="cites">${T.sortCites}</option><option value="title">${T.sortTitle}</option>`);
@@ -914,10 +918,11 @@ ${refsHtml}
   }
   function pubKind(post, pubs) {
     const pub = post.doi && (pubs.items || []).find((p) => normDoi(p.doi) === normDoi(post.doi));
-    const type = pub ? pub.type : (["conference", "software"].includes(post.type) ? post.type : "journal");
+    const type = pub ? pub.type : (["conference", "software", "book"].includes(post.type) ? post.type : "journal");
     const venue = (pub && pub.venue) || (post._ref && post._ref.venue) || "";
     if (type === "conference") return { label: T.conference, icon: ICON.tConf, location: parseVenueLocation(venue) };
     if (type === "software") return { label: T.software, icon: ICON.tSoft };
+    if (type === "book") return { label: T.book, icon: ICON.tBook };
     return { label: T.journal, icon: ICON.tJournal };
   }
   function postMeta(post, pubs, opts) {
@@ -1917,17 +1922,17 @@ ${refsHtml}
     const doiURL = post.doi ? "https://doi.org/" + post.doi : ((post.links || [])[0] || {}).url;
     const oa = (post.links || []).some((l) => /open access|acceso abierto/i.test(l.label));
     const linkItems = [];
-    if (doiURL) linkItems.push(`<a class="rp-l" href="${esc(doiURL)}" target="_blank" rel="noopener">${ICON.external}<span>${T.readPaper}</span>${oa ? `<em>${T.openAccess}</em>` : ""}</a>`);
+    if (doiURL) linkItems.push(`<a class="rp-l" href="${esc(doiURL)}" target="_blank" rel="noopener">${ICON.external}<span>${post.type === "book" ? T.readBook : T.readPaper}</span>${oa ? `<em>${T.openAccess}</em>` : ""}</a>`);
     (post.links || []).filter((l) => l.url !== doiURL).forEach((l) => linkItems.push(`<a class="rp-l" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON.external}<span>${esc(l.label)}</span></a>`));
     const linksHtml = linkItems.length ? `<div class="rp-links">${linkItems.join("")}</div>` : "";
     if (ref) {
       html += `<div class="refbox">
-        <span class="lab">${T.aboutPaper}</span>
+        <span class="lab">${post.type === "book" ? T.aboutBook : T.aboutPaper}</span>
         <div class="ref-body"><div class="ref-cite"><em>${esc(ref.title)}</em>. ${esc(ref.venue || "")}${ref.year ? ", " + ref.year : ""}.${post.doi ? ` <a href="https://doi.org/${esc(post.doi)}" target="_blank" rel="noopener">doi:${esc(post.doi)}</a>` : ""}</div>
         ${linksHtml}</div>
       </div>`;
     } else if (linksHtml) {
-      html += `<div class="refbox"><span class="lab">${T.aboutPaper}</span><div class="ref-body">${linksHtml}</div></div>`;
+      html += `<div class="refbox"><span class="lab">${post.type === "book" ? T.aboutBook : T.aboutPaper}</span><div class="ref-body">${linksHtml}</div></div>`;
     }
     if (post.auto) html += `<p style="color:var(--ink-3);font-size:.9em"><em>${T.autoNote}</em></p>`;
     body.innerHTML = html;
