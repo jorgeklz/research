@@ -2,75 +2,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jorgeklz.github.io/research/index.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/index.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/index.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/index.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/index.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/index.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/publications.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/publications.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/publicaciones.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/publicaciones.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/publications.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/publicaciones.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/news.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/news.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/noticias.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/noticias.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/news.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/noticias.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/portfolio.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/portafolio.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/portafolio.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/portafolio.html"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/project.html?id=opmia</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/project.html?id=opmia"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/proyecto.html?id=opmia"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/proyecto.html?id=opmia</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/project.html?id=opmia"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/proyecto.html?id=opmia"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/project.html?id=observaia</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/project.html?id=observaia"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/proyecto.html?id=observaia"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/es/proyecto.html?id=observaia</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/project.html?id=observaia"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/proyecto.html?id=observaia"/>
+  </url>
+  <url>
+    <loc>https://jorgeklz.github.io/research/post.html?id=post-risei2026-datamining-ml-book</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/post.html?id=post-risei2026-datamining-ml-book"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/entrada.html?id=post-risei2026-datamining-ml-book"/>
+  </url>
+  <url>
+    <loc>https://jorgeklz.github.io/research/es/entrada.html?id=post-risei2026-datamining-ml-book</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jorgeklz.github.io/research/post.html?id=post-risei2026-datamining-ml-book"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jorgeklz.github.io/research/es/entrada.html?id=post-risei2026-datamining-ml-book"/>
   </url>
   <url>
     <loc>https://jorgeklz.github.io/research/post.html?id=post-dai2026-llm-helmet</loc>
