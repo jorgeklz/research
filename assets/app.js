@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 152;
+  const VER = 153;
   const fetchJSON = (name) => fetch(`${ROOT}/data/${name}.json?v=${VER}`).then((r) => {
     if (!r.ok) throw new Error(name + ": " + r.status); return r.json();
   });
@@ -2335,6 +2335,20 @@ ${refsHtml}
       project: [home, { label: es ? "Portafolio" : "Portfolio", href: es ? "portafolio.html" : "portfolio.html", icon: NAV_ICON.port }]
     };
     if (map[PAGE]) setBreadcrumb(map[PAGE]);
+  })();
+
+  /* ---------- mobile floating back-to-top button ---------- */
+  (function initMobileTopFab() {
+    const a = document.createElement("a");
+    a.className = "fab-top";
+    a.href = "#top";
+    const lbl = LANG === "es" ? "Arriba" : "Top";
+    a.setAttribute("aria-label", LANG === "es" ? "Volver arriba" : "Back to top");
+    a.innerHTML = `${svg('<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>', 14)}<span>${lbl}</span>`;
+    document.body.appendChild(a);
+    const toggle = () => a.classList.toggle("show", window.scrollY > 220);
+    window.addEventListener("scroll", toggle, { passive: true });
+    toggle();
   })();
   syncTopbar(); initRails();
   Promise.all([fetchJSON("profile"), fetchJSON("publications"), fetchJSON("posts"),
