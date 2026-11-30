@@ -74,7 +74,7 @@
       ],
       "pages": "100630",
       "citations": 0,
-      "scholarCitations": 0
+      "scholarCitations": 2
     },
     {
       "id": "cisti2026-oop",
@@ -162,7 +162,7 @@
         "data-science"
       ],
       "citations": 0,
-      "scholarCitations": 0
+      "scholarCitations": 1
     },
     {
       "id": "enfoqueute2026-har",
@@ -340,7 +340,7 @@
       ],
       "pages": "112150",
       "citations": 0,
-      "scholarCitations": 4
+      "scholarCitations": 6
     },
     {
       "id": "engreports2025-ct",
@@ -360,7 +360,7 @@
         "data-mining"
       ],
       "citations": 1,
-      "scholarCitations": 2
+      "scholarCitations": 3
     },
     {
       "id": "etcm2025-aphids",
@@ -430,7 +430,7 @@
         "review"
       ],
       "citations": 3,
-      "scholarCitations": 10
+      "scholarCitations": 28
     },
     {
       "id": "ici2st2025-population",
@@ -474,7 +474,7 @@
       ],
       "pages": "335-350",
       "citations": 0,
-      "scholarCitations": 0
+      "scholarCitations": 1
     },
     {
       "id": "csl2024-twitter",
@@ -497,7 +497,7 @@
         "social-media"
       ],
       "citations": 9,
-      "scholarCitations": 17
+      "scholarCitations": 20
     },
     {
       "id": "hbet2024-applab",
@@ -539,7 +539,7 @@
         "review"
       ],
       "citations": 7,
-      "scholarCitations": 12
+      "scholarCitations": 16
     },
     {
       "id": "rte2024-law",
@@ -561,7 +561,7 @@
         "law"
       ],
       "citations": 1,
-      "scholarCitations": 5
+      "scholarCitations": 7
     },
     {
       "id": "etcm2024-power",
@@ -632,7 +632,7 @@
       ],
       "pages": "e26444",
       "citations": 0,
-      "scholarCitations": 19
+      "scholarCitations": 20
     },
     {
       "id": "icedeg2024-stress",
@@ -655,7 +655,7 @@
         "machine-learning"
       ],
       "citations": 0,
-      "scholarCitations": 9
+      "scholarCitations": 12
     },
     {
       "id": "stsa2023-ga-emergency",
@@ -727,7 +727,7 @@
         "dataset"
       ],
       "citations": 7,
-      "scholarCitations": 9
+      "scholarCitations": 10
     },
     {
       "id": "housing-fuzzy-recommender-system-a-syste-2023",
@@ -749,7 +749,8 @@
       "topics": [
         "recommender-systems",
         "review"
-      ]
+      ],
+      "scholarCitations": 20
     },
     {
       "id": "cienciamatria2023-busuu",
@@ -768,7 +769,7 @@
         "education"
       ],
       "citations": 0,
-      "scholarCitations": 0
+      "scholarCitations": 2
     },
     {
       "id": "predicting-academic-performance-of-low-i-2023",
@@ -788,7 +789,8 @@
         "education",
         "machine-learning",
         "data-mining"
-      ]
+      ],
+      "scholarCitations": 8
     },
     {
       "id": "cbcovid19ec-a-dataset-complete-blood-cou-2022",
@@ -807,7 +809,8 @@
         "dataset",
         "health",
         "machine-learning"
-      ]
+      ],
+      "scholarCitations": 10
     },
     {
       "id": "episteme2022-web20",
@@ -850,7 +853,8 @@
       "topics": [
         "bioinformatics",
         "health"
-      ]
+      ],
+      "scholarCitations": 16
     },
     {
       "id": "monitoring-of-air-pollution-levels-with-2022",
@@ -868,7 +872,8 @@
       "topics": [
         "iot",
         "sensors"
-      ]
+      ],
+      "scholarCitations": 3
     },
     {
       "id": "lnns2022-elderly",
@@ -911,7 +916,8 @@
         "agriculture",
         "computer-vision",
         "deep-learning"
-      ]
+      ],
+      "scholarCitations": 24
     },
     {
       "id": "evaluation-of-lora-technology-for-aquacu-2021",
@@ -956,7 +962,7 @@
         "dataset"
       ],
       "citations": 20,
-      "scholarCitations": 23
+      "scholarCitations": 27
     },
     {
       "id": "opinion-and-sentiment-analysis-of-twitte-2021",
@@ -977,7 +983,8 @@
       "topics": [
         "social-media",
         "nlp"
-      ]
+      ],
+      "scholarCitations": 2
     },
     {
       "id": "testicular-germ-cell-tumors-type-2-have-2021",
@@ -997,7 +1004,8 @@
       "topics": [
         "bioinformatics",
         "health"
-      ]
+      ],
+      "scholarCitations": 9
     },
     {
       "id": "sst2021-social-emergency",
@@ -1041,7 +1049,8 @@
         "dataset",
         "emergency",
         "social-media"
-      ]
+      ],
+      "scholarCitations": 10
     },
     {
       "id": "dib2020-power",
@@ -1167,7 +1176,8 @@
         "social-media",
         "nlp",
         "machine-learning"
-      ]
+      ],
+      "scholarCitations": 38
     },
     {
       "id": "gene-expression-of-genes-for-tumour-mark-2019",
@@ -1223,7 +1233,8 @@
       "postId": "post-multi-objective-genetic-algorithms-are-t",
       "topics": [
         "optimization"
-      ]
+      ],
+      "scholarCitations": 4
     },
     {
       "id": "pcstcol-power-consumption-data-from-an-a-2019",
@@ -1264,7 +1275,7 @@
         "dataset"
       ],
       "citations": 96,
-      "scholarCitations": 163,
+      "scholarCitations": 176,
       "postId": "post-dib2019-rocole-coffee"
     },
     {
@@ -1308,7 +1319,8 @@
         "clustering",
         "bioinformatics",
         "optimization"
-      ]
+      ],
+      "scholarCitations": 31
     },
     {
       "id": "how-predicting-the-academic-success-of-s-2018",
@@ -1328,7 +1340,8 @@
         "education",
         "machine-learning",
         "data-mining"
-      ]
+      ],
+      "scholarCitations": 12
     },
     {
       "id": "methodological-proposal-for-technologica-2018",
@@ -1346,7 +1359,8 @@
       "topics": [
         "education",
         "higher-education"
-      ]
+      ],
+      "scholarCitations": 6
     },
     {
       "id": "propuesta-metodol-gica-para-proyectos-de-2018",
@@ -1364,7 +1378,8 @@
       "topics": [
         "education",
         "higher-education"
-      ]
+      ],
+      "scholarCitations": 19
     },
     {
       "id": "unsupervised-pattern-recognition-for-geo-2018",
@@ -1382,7 +1397,8 @@
       "topics": [
         "clustering",
         "machine-learning"
-      ]
+      ],
+      "scholarCitations": 6
     },
     {
       "id": "unsupervised-pattern-recognition-for-geo-2018",
@@ -1403,7 +1419,8 @@
       "topics": [
         "clustering",
         "machine-learning"
-      ]
+      ],
+      "scholarCitations": 6
     },
     {
       "id": "a-bi-objective-clustering-algorithm-for-2017",
@@ -1423,7 +1440,8 @@
         "clustering",
         "bioinformatics",
         "optimization"
-      ]
+      ],
+      "scholarCitations": 4
     },
     {
       "id": "using-local-search-strategies-to-improve-2017",
@@ -1443,7 +1461,8 @@
       "topics": [
         "optimization",
         "clustering"
-      ]
+      ],
+      "scholarCitations": 14
     },
     {
       "id": "a-bi-objective-model-for-gene-clustering-2016",
@@ -1463,7 +1482,8 @@
         "clustering",
         "bioinformatics",
         "optimization"
-      ]
+      ],
+      "scholarCitations": 5
     },
     {
       "id": "genes-involved-in-the-seminoma-testicula-2016",
@@ -1481,7 +1501,8 @@
       "topics": [
         "bioinformatics",
         "health"
-      ]
+      ],
+      "scholarCitations": 1
     }
   ]
 }
