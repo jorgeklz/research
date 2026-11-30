@@ -66,8 +66,8 @@
   const PAGE = document.body.dataset.page;
   const POST_PAGE = LANG === "es" ? "entrada.html" : "post.html";
   const ORCID_ID = "0000-0001-8558-9122";
-  const PAGE_SIZE = 5;
-  const NEWS_PAGE = 3;
+  const PAGE_SIZE = 6;
+  const NEWS_PAGE = 6;
   // works hidden from the site (and therefore from the metrics)
   const EXCLUDE_DOIS = new Set([]);
   const isExcluded = (p) => p && EXCLUDE_DOIS.has((p.doi || "").toLowerCase());
@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 139;
+  const VER = 152;
   const fetchJSON = (name) => fetch(`${ROOT}/data/${name}.json?v=${VER}`).then((r) => {
     if (!r.ok) throw new Error(name + ": " + r.status); return r.json();
   });
@@ -649,7 +649,7 @@ ${refsHtml}
 
     let all = [], filtered = [], type = "all", sort = "recent", page = 0, searchQuery = "";
     let year = "all", quart = "all", oaOnly = false, topic = "all", topicPage = 0;
-    let yearSel = null, qSel = null, typeSel = null, clearBtn = null, yearsSig = "", quartSig = "";
+    let yearSel = null, qSel = null, typeSel = null, topicSel = null, clearBtn = null, yearsSig = "", quartSig = "", topicsSig = "";
 
     const searchInput = $("#pub-search");
     if (searchInput) {
@@ -723,13 +723,29 @@ ${refsHtml}
         }
       }
       if (qSel) {
-        const qs = ["Q1", "Q2", "Q3", "Q4"].filter((q) => all.some((p) => p.quartile === q));
+        const qs = ["Q1", "Q2", "Q3", "Q4", "none"];
         if (qs.join() !== quartSig) {
           quartSig = qs.join();
           if (!qs.includes(quart)) quart = "all";
-          qSel.innerHTML = `<option value="all">${T.allQuartiles}</option>` + qs.map((q) => `<option value="${q}">${q}</option>`).join("");
+          const noQLbl = LANG === "es" ? "Sin Q" : "No Q";
+          qSel.innerHTML = `<option value="all">${T.allQuartiles}</option>` +
+            ["Q1", "Q2", "Q3", "Q4"].map((q) => `<option value="${q}">${q}</option>`).join("") +
+            `<option value="none">${noQLbl}</option>`;
           qSel.value = quart;
-          qSel.hidden = qs.length === 0;
+          qSel.hidden = false;
+        }
+      }
+      if (topicSel) {
+        const cnt = new Map();
+        all.forEach((p) => (p.topics || []).forEach((t) => cnt.set(t, (cnt.get(t) || 0) + 1)));
+        const tps = [...cnt.keys()].sort((a, b) => (cnt.get(b) - cnt.get(a)) || a.localeCompare(b));
+        if (tps.join() !== topicsSig) {
+          topicsSig = tps.join();
+          if (topic !== "all" && !tps.includes(topic)) topic = "all";
+          const allTopicLbl = LANG === "es" ? "Tema" : "Topic";
+          topicSel.innerHTML = `<option value="all">${allTopicLbl}</option>` + tps.map((t) => `<option value="${esc(t)}">${esc(topicLabel(t))}</option>`).join("");
+          topicSel.value = topic;
+          topicSel.hidden = tps.length === 0;
         }
       }
     }
@@ -738,17 +754,17 @@ ${refsHtml}
       filtered = all.filter((p) =>
         (type === "all" || p.type === type) &&
         (year === "all" || String(p.year) === year) &&
-        (quart === "all" || p.quartile === quart) &&
+        (quart === "all" || (quart === "none" ? !p.quartile : p.quartile === quart)) &&
         (topic === "all" || (p.topics || []).includes(topic)) &&
         (!oaOnly || p.openAccess));
       const tags = [];
       if (type !== "all") tags.push(["type", T[type] || type]);
       if (year !== "all") tags.push(["year", year]);
-      if (quart !== "all") tags.push(["quart", quart]);
+      if (quart !== "all") tags.push(["quart", quart === "none" ? (LANG === "es" ? "Sin Q" : "No Q") : quart]);
       if (topic !== "all") tags.push(["topic", topicLabel(topic)]);
       if (tagsEl) tagsEl.innerHTML = tags.map(([k, l]) => `<button type="button" class="pub-tag" data-k="${k}" aria-label="${esc(l)} ×">${esc(l)} <span aria-hidden="true">×</span></button>`).join("");
       if (clearBtn) clearBtn.hidden = !(tags.length || searchQuery);
-      [[typeSel, type], [yearSel, year], [qSel, quart]].forEach(([el, v]) => { if (el) { el.value = v; el.classList.toggle("is-set", v !== "all"); } });
+      [[typeSel, type], [yearSel, year], [qSel, quart], [topicSel, topic]].forEach(([el, v]) => { if (el) { el.value = v; el.classList.toggle("is-set", v !== "all"); } });
       renderTopics();
       if (searchQuery) {
         filtered = filtered.filter((p) => {
@@ -772,10 +788,11 @@ ${refsHtml}
       page = 0; render();
     }
     function render() {
+      const limit = +(list && list.dataset.limit) || 0;
       const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       page = Math.min(page, pages - 1);
       list.innerHTML = "";
-      const slice = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+      const slice = limit ? filtered.slice(0, limit) : filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
       if (!slice.length) { list.innerHTML = `<p class="loading">${T.empty}</p>`; }
       // by-year rows: a new year block whenever the year changes along the list
       const yrs = document.createElement("div"); yrs.className = "proj-years";
@@ -793,7 +810,7 @@ ${refsHtml}
       });
       if (slice.length) list.appendChild(yrs);
       if (pag) {
-        pag.style.display = filtered.length > PAGE_SIZE ? "flex" : "none";
+        pag.style.display = !limit && filtered.length > PAGE_SIZE ? "flex" : "none";
         info.textContent = T.pageOf(page + 1, pages);
         prev.disabled = page === 0; next.disabled = page >= pages - 1;
         updateGoto(pag, pages, page, (i) => { page = Math.max(0, Math.min(i, pages - 1)); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -823,12 +840,14 @@ ${refsHtml}
         el.id = id; el.className = "pub-menu"; el.setAttribute("aria-label", label);
         el.innerHTML = opts; bar.appendChild(el); return el;
       };
-      typeSel = mk("pub-type-select", T.typeLabel, `<option value="all">${T.allTypes}</option><option value="journal">${T.journal}</option><option value="conference">${T.conference}</option><option value="book">${T.book}</option>`);
       yearSel = mk("pub-year-select", T.yearLabel, `<option value="all">${T.allYears}</option>`);
+      typeSel = mk("pub-type-select", T.typeLabel, `<option value="all">${T.allTypes}</option><option value="journal">${T.journal}</option><option value="conference">${T.conference}</option><option value="book">${T.book}</option>`);
+      topicSel = mk("pub-topic-select", LANG === "es" ? "Tema" : "Topic", `<option value="all">${LANG === "es" ? "Tema" : "Topic"}</option>`);
       qSel = mk("pub-quart-select", T.quartileLabel, `<option value="all">${T.allQuartiles}</option>`);
       sortSelect = mk("pub-sort-select", T.sortLabel, `<option value="recent">${T.sortRecent}</option><option value="cites">${T.sortCites}</option><option value="title">${T.sortTitle}</option>`);
       typeSel.addEventListener("change", () => { type = typeSel.value; apply(); });
       yearSel.addEventListener("change", () => { year = yearSel.value; apply(); });
+      topicSel.addEventListener("change", () => { topic = topicSel.value; apply(); });
       qSel.addEventListener("change", () => { quart = qSel.value; apply(); });
       sortSelect.addEventListener("change", () => { sort = sortSelect.value; apply(); });
     }
@@ -958,6 +977,13 @@ ${refsHtml}
       const socHtml = profile.profiles.map((p) =>
         `<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.label)}">${socialIcon(p.label)}<span>${esc(p.label)}</span></a>`).join("");
       $$(".socials").forEach((el) => { el.innerHTML = socHtml; });
+      const heroSoc = $("#hero-socials");
+      if (heroSoc) {
+        const hasMail = profile.profiles.some((p) => /mail|correo/i.test(p.label));
+        const mailHtml = (!hasMail && profile.email)
+          ? `<a href="mailto:${esc(profile.email)}" title="Email">${ICON.mail}<span>Email</span></a>` : "";
+        heroSoc.innerHTML = socHtml + mailHtml;
+      }
     }
     const yr = $("#foot-year"); if (yr) yr.textContent = new Date().getFullYear();
   }
@@ -1313,6 +1339,7 @@ ${refsHtml}
         const willExpand = !isExpanded;
         toggleBtn.setAttribute("aria-expanded", String(willExpand));
         advWrap.hidden = !willExpand;
+        if (willExpand) document.dispatchEvent(new CustomEvent("rl-show", { detail: "sec-network" }));
         const txtEl = toggleBtn.querySelector(".btn-txt");
         if (txtEl) txtEl.textContent = willExpand ? T.advMetricsHide : T.advMetricsShow;
         toggleBtn.classList.toggle("on", willExpand);
@@ -1388,10 +1415,76 @@ ${refsHtml}
     });
   }
 
-  function fillHome(profile, pubs) {
+  function fillHome(profile, pubs, posts, projects) {
     const say = $("#say"); if (say) say.textContent = pick(profile.tagline);
     renderMetrics({ pubs: 0, cites: 0, h: 0, oa: 0, cpp: 0, i10: 0, g: 0, m: 0, app: 0, first: 0, intl: 0, cited: 0 });
     wireHomeTabs(profile.youtube && profile.youtube.channelId);
+
+    // 3 most recent plain-language posts, grouped by year (left year, right list)
+    const postsEl = $("#home-posts");
+    if (postsEl) {
+      const sortedPubs = ((pubs && pubs.items) || []).slice()
+        .sort((a, b) => (b.year || 0) - (a.year || 0) || (b.date || "").localeCompare(a.date || ""));
+      const news = buildNewsList(sortedPubs, posts || { items: [] }).slice(0, 3);
+      if (!news.length) {
+        postsEl.innerHTML = `<p class="loading">${T.empty}</p>`;
+      } else {
+        const yrs = document.createElement("div"); yrs.className = "proj-years";
+        let grp = null, gy = null;
+        news.forEach((post) => {
+          const y = (post.date || "").slice(0, 4);
+          if (!grp || gy !== y) {
+            gy = y;
+            const blk = document.createElement("div"); blk.className = "proj-yr";
+            blk.innerHTML = `<b>${esc(y)}</b><div></div>`;
+            yrs.appendChild(blk); grp = blk.lastElementChild;
+          }
+          grp.appendChild(newsRow(post, pubs || { items: [] }));
+        });
+        postsEl.innerHTML = "";
+        postsEl.appendChild(yrs);
+      }
+    }
+
+    // Portfolio (research projects), grouped by year (left year, right list)
+    const portEl = $("#home-portfolio");
+    if (portEl) {
+      const rank = { ongoing: 0, proposal: 1, completed: 2 };
+      const items = ((projects && projects.items) || []).slice()
+        .sort((a, b) => (+b.since || 0) - (+a.since || 0) || (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
+      if (!items.length) {
+        portEl.innerHTML = `<p class="loading">${T.empty}</p>`;
+      } else {
+        const yrs = document.createElement("div"); yrs.className = "proj-years";
+        let grp = null, gy = null;
+        items.forEach((p) => {
+          const y = String(p.since || "");
+          if (!grp || gy !== y) {
+            gy = y;
+            const blk = document.createElement("div"); blk.className = "proj-yr";
+            blk.innerHTML = `<b>${esc(y)}</b><div></div>`;
+            yrs.appendChild(blk); grp = blk.lastElementChild;
+          }
+          const meta = [pick(p.period), pick(p.role), pick(p.funder), projStatus(p.status)].filter(Boolean).join(" · ");
+          const row = document.createElement("div"); row.className = "proj-ri";
+          row.innerHTML = `<a href="${PROJECT_PAGE}?id=${encodeURIComponent(p.id)}">${esc(p.short)}</a>
+            <div class="proj-rk">${ICON.doc}<span>${esc(meta)}</span></div>
+            <p class="nw-s">${esc(pick(p.title))}</p>
+            <div class="pr-ls"><a class="pr-post" href="${PROJECT_PAGE}?id=${encodeURIComponent(p.id)}">${esc(T.projOpen)} ${ICON.arrow}</a></div>`;
+          grp.appendChild(row);
+        });
+        portEl.innerHTML = "";
+        portEl.appendChild(yrs);
+      }
+    }
+
+    // Mobile sticky section tabs active highlight
+    const mTabs = $$(".mobile-sec-tabs a");
+    mTabs.forEach((a) => {
+      a.addEventListener("click", () => {
+        mTabs.forEach((x) => x.classList.toggle("on", x === a));
+      });
+    });
   }
 
   /* ---------- YouTube latest videos (home page "Latest classes" tab) ----------
@@ -1441,11 +1534,14 @@ ${refsHtml}
   function renderYouTube(videos) {
     const wrap = $("#yt-list"); if (!wrap) return;
     if (!videos.length) { wrap.innerHTML = `<p class="loading">${T.ytEmpty}</p>`; return; }
-    wrap.innerHTML = videos.map((v) => `
-      <a class="yt-card" href="${esc(v.link)}" target="_blank" rel="noopener">
+    const useVNode = wrap.classList.contains("home-classes-grid");
+    wrap.innerHTML = videos.map((v) => {
+      const card = `<a class="yt-card" href="${esc(v.link)}" target="_blank" rel="noopener">
         <span class="yt-thumb"><img src="${esc(v.thumb)}" alt="" loading="lazy"></span>
         <span class="yt-title"><span class="yt-title-t">${esc(v.title)}</span></span>
-      </a>`).join("");
+      </a>`;
+      return useVNode ? `<div class="v-node">${card}</div>` : card;
+    }).join("");
   }
   // Fisher-Yates shuffle on a copy
   function shuffle(arr) {
@@ -1462,13 +1558,11 @@ ${refsHtml}
     ytLoaded = true;
     const wrap = $("#yt-list"); if (!wrap) return;
     if (!channelId) { wrap.innerHTML = `<p class="loading">${T.ytEmpty}</p>`; return; }
-    // pull the whole feed (YouTube RSS returns up to 15 videos), shuffle it and
-    // show 5, so every class gets a turn instead of always the newest ones
-    // data/youtube.json is refreshed weekly by the workflow; the public proxies are only a fallback
+    const limit = +(wrap && wrap.dataset.limit) || 0;
     fetchJSON("youtube")
       .then((d) => (d && Array.isArray(d.items) && d.items.length ? d.items : Promise.reject(new Error("yt-json-empty"))))
       .catch(() => fetchYouTubeVideos(channelId, 15))
-      .then((all) => renderYouTube(shuffle(all).slice(0, 5)))
+      .then((all) => renderYouTube(shuffle(all).slice(0, limit || 5)))
       .catch(() => { wrap.innerHTML = `<p class="loading">${T.ytFail}</p>`; });
   }
   function wireHomeTabs(channelId) {
@@ -1629,6 +1723,11 @@ ${refsHtml}
     const back = LANG === "es" ? "portafolio.html#projects" : "portfolio.html#projects";
     if (!p) { stage.innerHTML = `<p class="loading">${esc(T.projNone)} <a href="${back}">${esc(T.projBack)}</a></p>`; return; }
     document.title = `${p.short} | ${profile.name}`;
+    setBreadcrumb([
+      { label: LANG === "es" ? "Inicio" : "Home", href: "index.html", icon: NAV_ICON.home },
+      { label: LANG === "es" ? "Portafolio" : "Portfolio", href: LANG === "es" ? "portafolio.html" : "portfolio.html", icon: NAV_ICON.port },
+      { label: p.short }
+    ]);
     setPageMeta(document.title, String((pick(p.summary) || [])[0] || "").slice(0, 200));
     const lang = $(".lang-top"); if (lang) lang.setAttribute("href", lang.getAttribute("href").split("?")[0] + "?id=" + encodeURIComponent(p.id));
 
@@ -1719,7 +1818,6 @@ ${refsHtml}
       ? `<nav class="proj-rail" aria-label="${esc(T.projSections)}">${axes.map((a, i) => `<a href="#${a[0]}"${i === 0 ? ' class="on"' : ""}>${ICO[a[1]]}<span>${esc(a[2])}</span></a>`).join("")}</nav>` : "";
 
     stage.innerHTML = `<header class="page-head proj-head">
-        <p class="eyebrow">${esc(T.projLabel)} · ${esc(projStatus(p.status))}</p>
         <h1 class="proj-title">${esc(p.short)}</h1>
       </header>
       ${paras.length ? `<section class="cv-block proj-sum">${paras.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
@@ -1802,20 +1900,96 @@ ${refsHtml}
   }
   window.addEventListener("resize", syncTopbar);
 
+  function renderYearPagedSection(container, items, getYear, buildRow, pageSize) {
+    if (!container) return;
+    let page = 0;
+    const per = pageSize || 3;
+    function draw() {
+      const pages = Math.max(1, Math.ceil(items.length / per));
+      page = Math.min(page, pages - 1);
+      const slice = items.slice(page * per, page * per + per);
+      container.innerHTML = "";
+      if (!slice.length) { container.innerHTML = `<p class="loading">${T.empty}</p>`; return; }
+      const yrs = document.createElement("div"); yrs.className = "proj-years";
+      let grp = null, gy = null;
+      slice.forEach((it) => {
+        const y = String(getYear(it) || "");
+        if (!grp || gy !== y) {
+          gy = y;
+          const blk = document.createElement("div"); blk.className = "proj-yr";
+          blk.innerHTML = `<b>${esc(y)}</b><div></div>`;
+          yrs.appendChild(blk); grp = blk.lastElementChild;
+        }
+        grp.appendChild(buildRow(it));
+      });
+      container.appendChild(yrs);
+      wireUsedMenus(container);
+      if (pages > 1) {
+        const nav = document.createElement("div"); nav.className = "pagination port-pag";
+        nav.innerHTML = `<button type="button" data-d="-1"${page === 0 ? " disabled" : ""}>${T.prev}</button><span class="info">${T.pageOf(page + 1, pages)}</span><button type="button" data-d="1"${page >= pages - 1 ? " disabled" : ""}>${T.next}</button>`;
+        nav.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
+          page = Math.max(0, Math.min(pages - 1, page + +b.dataset.d));
+          draw();
+        });
+        container.appendChild(nav);
+      }
+    }
+    draw();
+  }
+
   function fillCV(profile, projects) {
     const stage = $("#cv-stage"); if (!stage) return;
-    // no tabs anymore: the portfolio page shows projects, tools and databases beside the icon rail
     const tabsEl = $("#cv-tabs"); if (tabsEl) tabsEl.remove();
-    const prj = (projects && projects.items) || [], tools = profile.toolbox || [], ds = profile.datasets || [];
-    const secs = [];
-    if (prj.length) secs.push(["sec-projects", T.railProjects, "flask", "cv-projects"]);
-    if (tools.length) secs.push(["sec-tools", T.railTools, "code", "cv-toolbox"]);
-    if (ds.length) secs.push(["sec-data", T.railData, "database", "cv-datasets"]);
-    stage.innerHTML = `<div class="rl-body" data-rail data-select><div class="rl-main">${secs.map((x) => `<section class="rl-ax" id="${x[0]}" data-label="${esc(x[1])}" data-icon="${x[2]}" data-noh><div id="${x[3]}"></div></section>`).join("")}</div></div>`;
-    if (prj.length) projectsCards($("#cv-projects"), prj);
-    if (tools.length) toolboxCards($("#cv-toolbox"), tools);
-    if (ds.length) datasetsCards($("#cv-datasets"), ds);
-    initRails();
+    const prj = (projects && projects.items) || [];
+    const tools = (profile.toolbox || []).filter((it) => it.type === "tool" || it.type === "software")
+      .sort((a, b) => (+b.year || 0) - (+a.year || 0));
+    const ds = (profile.datasets || []).slice().sort((a, b) => (+b.year || 0) - (+a.year || 0));
+
+    const blocks = [];
+    if (prj.length) blocks.push(`<section class="home-sec" id="projects"><div class="home-sec-hd"><h2>${esc(T.cvProjects)}</h2></div><div class="v-node home-pubs" id="cv-projects"></div></section>`);
+    if (tools.length) blocks.push(`<section class="home-sec" id="sec-tools"><div class="home-sec-hd"><h2>${esc(T.tbTools)}</h2></div><div class="v-node home-pubs" id="cv-toolbox"></div></section>`);
+    if (ds.length) blocks.push(`<section class="home-sec" id="sec-data"><div class="home-sec-hd"><h2>${esc(T.tbDatabases)}</h2></div><div class="v-node home-pubs" id="cv-datasets"></div></section>`);
+    stage.innerHTML = `<div class="port-stack">${blocks.join('<div class="h-rule"></div>')}</div>`;
+
+    if (prj.length) {
+      const rank = { ongoing: 0, proposal: 1, completed: 2 };
+      const sortedPrj = prj.slice().sort((a, b) => (+b.since || 0) - (+a.since || 0) || (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
+      renderYearPagedSection($("#cv-projects"), sortedPrj, (p) => p.since, (p) => {
+        const meta = [pick(p.period), pick(p.role), pick(p.funder), projStatus(p.status)].filter(Boolean).join(" · ");
+        const row = document.createElement("div"); row.className = "proj-ri";
+        row.innerHTML = `<a href="${PROJECT_PAGE}?id=${encodeURIComponent(p.id)}">${esc(p.short)}</a>
+          <div class="proj-rk">${ICON.doc}<span>${esc(meta)}</span></div>
+          <p class="nw-s">${esc(pick(p.title))}</p>
+          <div class="pr-ls"><a class="pr-post" href="${PROJECT_PAGE}?id=${encodeURIComponent(p.id)}">${esc(T.projOpen)} ${ICON.arrow}</a></div>`;
+        return row;
+      }, 3);
+    }
+
+    if (tools.length) {
+      renderYearPagedSection($("#cv-toolbox"), tools, (it) => it.year, (it) => {
+        const link = it.url ? `<a class="topen" href="${esc(it.url)}" target="_blank" rel="noopener">${ICON.external} ${esc(T.tbOpen)}</a>` : "";
+        const extras = itemExtras(it);
+        const row = document.createElement("div"); row.className = "proj-ri";
+        row.innerHTML = `${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it.name))}</a>` : `<span class="proj-rt">${esc(pick(it.name))}</span>`}
+          ${it.meta ? `<div class="proj-rk"><span>${esc(pick(it.meta))}</span></div>` : ""}
+          ${pick(it.desc) ? `<p class="nw-s">${esc(pick(it.desc))}</p>` : ""}
+          ${(link || extras) ? `<div class="ds-act">${link}${extras}</div>` : ""}`;
+        return row;
+      }, 3);
+    }
+
+    if (ds.length) {
+      renderYearPagedSection($("#cv-datasets"), ds, (d) => d.year, (d) => {
+        const url = d.doi ? "https://doi.org/" + d.doi : d.url;
+        const row = document.createElement("div"); row.className = "proj-ri ds-card"; row.dataset.key = (d.name || "").toLowerCase();
+        row.innerHTML = `${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.name)}</a>` : `<span class="proj-rt">${esc(d.name)}</span>`}
+          ${d.domain ? `<div class="proj-rk"><span>${esc(pick(d.domain))}</span></div>` : ""}
+          ${pick(d.desc) ? `<p class="nw-s">${esc(pick(d.desc))}</p>` : ""}
+          <div class="ds-act">${url ? `<a class="ds-dl" href="${esc(url)}" target="_blank" rel="noopener">${ICON.external} ${esc(T.dsRepo)}</a>` : ""}${itemExtras(d)}</div>`;
+        return row;
+      }, 3);
+    }
   }
   // Builds the news feed as one entry per publication, in the exact order the
   // publications themselves are listed (pubList, already sorted newest-first).
@@ -1863,16 +2037,18 @@ ${refsHtml}
     const wrap = $("#news-list");
     const pag = $("#news-pagination"), info = $("#news-info");
     const prev = $("#news-prev"), next = $("#news-next");
+    const countEl = $("#news-count"), allBtn = $("#news-toggle-all");
     let s = buildNewsList(curatedPubsSorted(pubs), posts);
-    let page = 0;
+    let page = 0, showAll = false;
     function render() {
       const pages = Math.max(1, Math.ceil(s.length / NEWS_PAGE));
       page = Math.min(page, pages - 1);
       wrap.innerHTML = "";
       if (!s.length) { wrap.innerHTML = `<p class="loading">${T.empty}</p>`; }
+      const slice = showAll ? s : s.slice(page * NEWS_PAGE, page * NEWS_PAGE + NEWS_PAGE);
       const yrs = document.createElement("div"); yrs.className = "proj-years";
       let grp = null, gy = null;
-      s.slice(page * NEWS_PAGE, page * NEWS_PAGE + NEWS_PAGE).forEach((p) => {
+      slice.forEach((p) => {
         const y = String(p.date || "").slice(0, 4);
         if (!grp || gy !== y) {
           gy = y;
@@ -1883,14 +2059,26 @@ ${refsHtml}
         grp.appendChild(newsRow(p, pubs));
       });
       if (s.length) wrap.appendChild(yrs);
+      if (countEl) {
+        countEl.textContent = LANG === "es"
+          ? `Mostrando ${slice.length} de ${s.length} posts`
+          : `Showing ${slice.length} of ${s.length} posts`;
+      }
+      if (allBtn) {
+        allBtn.hidden = s.length <= NEWS_PAGE;
+        allBtn.textContent = showAll
+          ? (LANG === "es" ? "Ver paginado" : "Show paginated")
+          : (LANG === "es" ? `Mostrar todos los posts (${s.length})` : `Show all posts (${s.length})`);
+      }
       if (pag) {
-        pag.style.display = s.length > NEWS_PAGE ? "flex" : "none";
+        pag.style.display = (!showAll && s.length > NEWS_PAGE) ? "flex" : "none";
         info.textContent = T.pageOf(page + 1, pages);
         prev.disabled = page === 0; next.disabled = page >= pages - 1;
         updateGoto(pag, pages, page, (i) => { page = Math.max(0, Math.min(i, pages - 1)); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       }
       setTimeout(window.reloadGraphCommentCounts, 100);
     }
+    if (allBtn) allBtn.addEventListener("click", () => { showAll = !showAll; render(); });
     if (prev) prev.addEventListener("click", () => { if (page > 0) { page--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
     if (next) next.addEventListener("click", () => { page++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     render();
@@ -1913,7 +2101,12 @@ ${refsHtml}
   function renderPost(profile, pubs, post) {
     const hero = $("#post-hero"), body = $("#article"), links = $("#post-links");
     document.title = pick(post.title) + " — " + profile.name;
-    hero.innerHTML = `<p class="eyebrow">${esc(pubKind(post, pubs).label)}</p><h1 class="proj-title">${esc(pick(post.title))}</h1>${postMeta(post, pubs, { showViews: true, shareUrl: location.href })}`;
+    setBreadcrumb([
+      { label: LANG === "es" ? "Inicio" : "Home", href: "index.html", icon: NAV_ICON.home },
+      { label: "Posts", href: LANG === "es" ? "noticias.html" : "news.html", icon: NAV_ICON.posts },
+      { label: pick(post.title) }
+    ]);
+    hero.innerHTML = `<h1 class="proj-title">${esc(pick(post.title))}</h1>${postMeta(post, pubs, { showViews: true, shareUrl: location.href })}`;
     loadViewCount(post);
     setPageMeta(pick(post.title) + " | " + profile.name, String(pick(post.summary) || "").slice(0, 200));
     let html = md(pick(post.body));
@@ -1980,6 +2173,39 @@ ${refsHtml}
 
     const sw = $(".lang-top");
     if (sw) { const base = sw.getAttribute("href").split("?")[0]; sw.href = base + location.search; }
+
+    // Related posts in right sidebar
+    const relEl = $("#post-related");
+    if (relEl && post._posts) {
+      const allPosts = buildNewsList(curatedPubsSorted(pubs), post._posts);
+      const curDoi = normDoi(post.doi);
+      const curTopics = new Set(post.topics || []);
+      const candidates = allPosts.filter((x) => {
+        if (post.id && x.id === post.id) return false;
+        if (curDoi && normDoi(x.doi) === curDoi) return false;
+        return true;
+      });
+      const score = (x) => {
+        let s = 0;
+        (x.topics || []).forEach((t) => { if (curTopics.has(t)) s += 3; });
+        if (post.type && x.type === post.type) s += 1;
+        return s;
+      };
+      const picked = candidates.slice().sort((a, b) => score(b) - score(a) || String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 4);
+      if (picked.length) {
+        const heading = LANG === "es" ? "Posts relacionados" : "Related posts";
+        relEl.innerHTML = `<h3 class="post-related-hd">${esc(heading)}</h3>
+          <div class="v-node">${picked.map((x) => {
+            const k = pubKind(x, pubs);
+            return `<div class="post-rel-item">
+              <a href="${postCardHref(x)}">${esc(pick(x.title))}</a>
+              <div class="post-rel-meta">${esc(fmtDate(x.date))} · ${esc(k.label)}</div>
+            </div>`;
+          }).join("")}</div>`;
+      } else {
+        relEl.innerHTML = "";
+      }
+    }
     
     window.reloadGraphCommentCounts();
   }
@@ -2006,11 +2232,12 @@ ${refsHtml}
       // (local JSON → live ORCID → Crossref → OpenAlex) and ALWAYS build a post,
       // so the page never renders blank.
       const local = pubs.items.find((p) => normDoi(p.doi) === normDoi(doi));
-      hero.innerHTML = `<p class="eyebrow">${T.paper}</p><h1 class="proj-title">${esc(local ? local.title : "")}</h1>`;
+      hero.innerHTML = `<h1 class="proj-title">${esc(local ? local.title : "")}</h1>`;
       body.innerHTML = `<p class="loading">${T.generating}</p>`;
 
       const finish = (meta) => {
         const post = buildPost(meta, doi);
+        post._posts = posts;
         post._ref = { title: meta.title, authors: meta.authors, venue: meta.venue, year: meta.year };
         renderPost(profile, pubs, post);
       };
@@ -2067,25 +2294,54 @@ ${refsHtml}
     });
   };
 
+  /* ---------- breadcrumbs (inner page top navigation with minimalist icons) ---------- */
+  const NAV_ICON = {
+    home: svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>', 13),
+    pubs: svg('<path d="M6 2h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M15 2v5h5"/><line x1="9" y1="13" x2="16" y2="13"/><line x1="9" y1="17" x2="14" y2="17"/>', 13),
+    posts: svg('<path d="M12 6.5C9 3.5 4.5 4 3 4v13c1.5 0 6-.5 9 2.5M12 6.5C15 3.5 19.5 4 21 4v13c-1.5 0-6-.5-9 2.5M12 6.5V19"/>', 13),
+    port: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', 13)
+  };
+  function setBreadcrumb(items) {
+    const wrap = $(".page-banner .wrap");
+    if (!wrap || !items || !items.length) return;
+    let nav = $(".breadcrumb", wrap);
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "breadcrumb";
+      nav.setAttribute("aria-label", LANG === "es" ? "Ruta de navegación" : "Breadcrumb");
+      wrap.insertBefore(nav, wrap.firstChild);
+    }
+    nav.innerHTML = items.map((it, i) => {
+      const last = i === items.length - 1;
+      const sep = i > 0 ? '<span class="bc-sep" aria-hidden="true">›</span>' : "";
+      const ic = it.icon || "";
+      const raw = String(it.label || "");
+      const short = (last && raw.length > 42) ? raw.slice(0, 40).trimEnd() + "…" : raw;
+      if (last || !it.href) return `${sep}<span class="bc-cur" aria-current="page" title="${esc(raw)}">${ic}<span>${esc(short)}</span></span>`;
+      return `${sep}<a href="${esc(it.href)}">${ic}<span>${esc(raw)}</span></a>`;
+    }).join("");
+  }
+
   /* ---------- boot ---------- */
-  (function addBack() {
+  (function initBreadcrumb() {
     if (PAGE === "home") return;
-    const main = document.querySelector("main.content"); if (!main) return;
     const es = LANG === "es";
-    const target = {
-      project: [es ? "portafolio.html#projects" : "portfolio.html#projects", es ? "Proyectos de investigación" : "Research projects"],
-      post: [es ? "noticias.html" : "news.html", "Posts"]
-    }[PAGE] || ["index.html", es ? "Inicio" : "Home"];
-    const a = document.createElement("a"); a.className = "backtop"; a.href = target[0];
-    a.innerHTML = `<span aria-hidden="true">←</span> ${esc(target[1])}`;
-    main.insertBefore(a, main.firstChild);
+    const home = { label: es ? "Inicio" : "Home", href: "index.html", icon: NAV_ICON.home };
+    const map = {
+      publications: [home, { label: es ? "Publicaciones" : "Publications", icon: NAV_ICON.pubs }],
+      news: [home, { label: "Posts", icon: NAV_ICON.posts }],
+      cv: [home, { label: es ? "Portafolio" : "Portfolio", icon: NAV_ICON.port }],
+      post: [home, { label: "Posts", href: es ? "noticias.html" : "news.html", icon: NAV_ICON.posts }],
+      project: [home, { label: es ? "Portafolio" : "Portfolio", href: es ? "portafolio.html" : "portfolio.html", icon: NAV_ICON.port }]
+    };
+    if (map[PAGE]) setBreadcrumb(map[PAGE]);
   })();
   syncTopbar(); initRails();
   Promise.all([fetchJSON("profile"), fetchJSON("publications"), fetchJSON("posts"),
-    (PAGE === "cv" || PAGE === "project") ? fetchJSON("projects").catch(() => ({ items: [] })) : Promise.resolve({ items: [] })])
+    (PAGE === "home" || PAGE === "cv" || PAGE === "project") ? fetchJSON("projects").catch(() => ({ items: [] })) : Promise.resolve({ items: [] })])
     .then(([profile, pubs, posts, projects]) => {
       fillChrome(profile);
-      if (PAGE === "home") { fillHome(profile, pubs); fillPublications(profile, pubs, posts); }
+      if (PAGE === "home") { fillHome(profile, pubs, posts, projects); fillPublications(profile, pubs, posts); }
       else if (PAGE === "about") fillAbout(profile);
       else if (PAGE === "cv") fillCV(profile, projects);
       else if (PAGE === "project") fillProject(profile, projects, pubs);
@@ -2100,7 +2356,7 @@ ${refsHtml}
           // the network needs a visible container to measure itself: start it when its section opens
           let netDone = false;
           const startNet = () => {
-            const sec = $("#sec-network");
+            const sec = $("#sec-network") || $("#stat-advanced-wrap");
             if (netDone || (sec && sec.hidden)) return;
             netDone = true; initNetworkGraph(pubs.items, ROOT);
           };
