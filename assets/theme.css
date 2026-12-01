@@ -255,3 +255,6 @@ a.tm-chip:hover{text-decoration:underline;text-underline-offset:3px;color:var(--
 .breadcrumb .bc-sep{color:rgba(227,231,199,.4);font-size:1em;margin:0 .05rem}
 .breadcrumb .bc-cur{color:#E3E7C7;font-weight:700;max-width:46ch}
 .breadcrumb .bc-cur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.breadcrumb{font-size:var(--fs-md)}
+.breadcrumb .bc-cur{max-width:52ch}

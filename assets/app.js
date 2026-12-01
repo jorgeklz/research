@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 164;
+  const VER = 165;
   // Si fetch falla (por ejemplo al abrir el HTML con doble clic, file://), se usa la copia embebida de los datos.
   let embedLoad = null;
   const fromEmbed = (name) => {
@@ -1428,15 +1428,16 @@ ${refsHtml}
   function renderHeroFeatured(pubs, posts) {
     const body = document.getElementById("fh-body"); if (!body) return;
     const es = LANG === "es";
-    const all = buildNewsList(curatedPubsSorted(pubs), posts || { items: [] }).filter((p) => p.id && p.type !== "book");
+    const allWithBooks = buildNewsList(curatedPubsSorted(pubs), posts || { items: [] });
+    const all = allWithBooks.filter((p) => p.id && p.type !== "book");
     const cutoff = new Date(new Date().getFullYear() - 1, 0, 1).getTime(); // año actual y el anterior
     // la antigüedad se mide con la fecha de la publicación científica, no con la del post
     const pubOf = (post) => post.doi && ((pubs && pubs.items) || []).find((x) => normDoi(x.doi) === normDoi(post.doi));
     const pubTime = (post) => { const x = pubOf(post); if (!x) return NaN; const t = new Date(x.date || ""); return isNaN(t) ? (x.year ? new Date(x.year, 0, 1).getTime() : NaN) : t.getTime(); };
     let pool = all.filter((p) => pubTime(p) >= cutoff);
     if (pool.length < 4) pool = all.filter((p) => !isNaN(pubTime(p))).sort((a, b) => pubTime(b) - pubTime(a)).slice(0, 4);
-    // el primero es siempre el más reciente de la lista de publicaciones; los otros 3 al azar
-    const first = all.find((p) => pubTime(p) >= cutoff) || pool[0];
+    // el primero es siempre el primer post de la lista del inicio (el mismo orden que las secciones de abajo); los otros 3 al azar
+    const first = allWithBooks.find((p) => p.id) || pool[0];
     pool = pool.filter((p) => p !== first);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     const items = [first].concat(pool.slice(0, 3)).filter(Boolean);
