@@ -193,10 +193,18 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 161;
+  const VER = 162;
+  // Si fetch falla (por ejemplo al abrir el HTML con doble clic, file://), se usa la copia embebida de los datos.
+  let embedLoad = null;
+  const fromEmbed = (name) => {
+    if (!embedLoad) embedLoad = window.__SITE_DATA ? Promise.resolve() : new Promise((ok, no) => {
+      const sc = document.createElement("script"); sc.src = `${ROOT}/assets/data-embed.js?v=${VER}`; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc);
+    });
+    return embedLoad.then(() => { if (!window.__SITE_DATA || !(name in window.__SITE_DATA)) throw new Error(name + ": no embed"); return window.__SITE_DATA[name]; });
+  };
   const fetchJSON = (name) => fetch(`${ROOT}/data/${name}.json?v=${VER}`).then((r) => {
     if (!r.ok) throw new Error(name + ": " + r.status); return r.json();
-  });
+  }).catch((err) => fromEmbed(name).catch(() => { throw err; }));
 
   /* ---------- line icons (stroke = currentColor) ---------- */
   const svg = (inner, w) => `<svg width="${w || 15}" height="${w || 15}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -1460,6 +1468,18 @@ ${refsHtml}
   window.addEventListener("resize", setStage);
   window.addEventListener("load", setStage);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setStage);
+  // segundo botón "ocultar" al final de las métricas avanzadas, para no tener que subir hasta el primero
+  function addHideBottom() {
+    const wrap = document.getElementById("stat-advanced-wrap"), top = document.getElementById("stat-toggle-btn");
+    if (!wrap || !top || wrap.querySelector(".stat-hide-bottom")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "stat-toggle-btn stat-hide-bottom";
+    b.innerHTML = `<span class="btn-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span><span class="btn-txt">${LANG === "es" ? "Ocultar métricas avanzadas" : "Hide advanced bibliometrics"}</span>`;
+    b.addEventListener("click", () => { top.click(); top.scrollIntoView({ block: "center", behavior: "smooth" }); });
+    const row = document.createElement("div"); row.className = "stat-hide-row"; row.appendChild(b);
+    wrap.appendChild(row);
+  }
+
   function fillHome(profile, pubs, posts, projects) {
     addHideBottom();
     renderHeroFeatured(pubs, posts);
