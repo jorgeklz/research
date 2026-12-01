@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 155;
+  const VER = 161;
   const fetchJSON = (name) => fetch(`${ROOT}/data/${name}.json?v=${VER}`).then((r) => {
     if (!r.ok) throw new Error(name + ": " + r.status); return r.json();
   });
@@ -1415,7 +1415,54 @@ ${refsHtml}
     });
   }
 
+
+  // ---- destacado de inicio (4 posts al azar del último año), buscador del menú y altura del escenario ----
+  function renderHeroFeatured(pubs, posts) {
+    const body = document.getElementById("fh-body"); if (!body) return;
+    const es = LANG === "es";
+    const all = buildNewsList(curatedPubsSorted(pubs), posts || { items: [] }).filter((p) => p.id && p.type !== "book");
+    const cutoff = new Date(new Date().getFullYear() - 1, 0, 1).getTime(); // año actual y el anterior
+    // la antigüedad se mide con la fecha de la publicación científica, no con la del post
+    const pubOf = (post) => post.doi && ((pubs && pubs.items) || []).find((x) => normDoi(x.doi) === normDoi(post.doi));
+    const pubTime = (post) => { const x = pubOf(post); if (!x) return NaN; const t = new Date(x.date || ""); return isNaN(t) ? (x.year ? new Date(x.year, 0, 1).getTime() : NaN) : t.getTime(); };
+    let pool = all.filter((p) => pubTime(p) >= cutoff);
+    if (pool.length < 4) pool = all.filter((p) => !isNaN(pubTime(p))).sort((a, b) => pubTime(b) - pubTime(a)).slice(0, 4);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const items = pool.slice(0, 4);
+    if (!items.length) { const h = document.getElementById("fhero"); if (h) h.hidden = true; return; }
+    const L = es ? { play: "Leer el post", paper: "Ver publicación", segs: "Destacados" } : { play: "Read the post", paper: "View publication", segs: "Featured" };
+    const nn = (n) => String(n).padStart(2, "0");
+    let cur = 0, timer = null;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(n) {
+      cur = (n + items.length) % items.length;
+      const post = items[cur];
+      const k = pubKind(post, pubs || { items: [] });
+      const href = postCardHref(post);
+      const doi = post.doi ? `https://doi.org/${post.doi}` : "";
+      body.innerHTML = `<div class="fh-meta"><span class="mi">${ICON.cal}${esc(fmtDate(post.date))}</span><span class="mi">${k.icon}${esc(k.label)}</span><span class="mi">${ICON.clock}${readingMinutes(post)} ${esc(T.minRead)}</span></div>
+        <h2 class="fh-title">${esc(pick(post.title))}</h2>
+        <p class="fh-sum">${esc(pick(post.summary))}</p>
+        <div class="fh-cta"><a class="fh-btn pri" href="${href}"><span class="dotc">${ICON.doc}</span>${esc(L.play)}</a>${doi ? `<a class="fh-btn" href="${esc(doi)}" target="_blank" rel="noopener">${esc(L.paper)}</a>` : ""}</div>
+        <div class="fh-prog"><div class="fh-segs" role="tablist" aria-label="${esc(L.segs)}">${items.map((_, i) => `<button type="button" role="tab" aria-selected="${i === cur}" aria-label="${nn(i + 1)}" class="${i === cur ? "on" : i < cur ? "done" : ""}"><i></i></button>`).join("")}</div><span class="fh-ct">${nn(cur + 1)} / ${nn(items.length)}</span></div>`;
+      body.querySelectorAll(".fh-segs button").forEach((b, i) => b.addEventListener("click", () => { show(i); auto(); }));
+      setStage();
+    }
+    function auto() { clearInterval(timer); if (!reduce && items.length > 1) timer = setInterval(() => show(cur + 1), 8000); }
+    show(0); auto();
+  }
+  function setStage() {
+    const el = document.getElementById("fhero") || document.querySelector(".page-banner");
+    if (!el) return;
+    const h = Math.round(el.getBoundingClientRect().bottom + window.scrollY) + (el.id === "fhero" ? 12 : 40);
+    document.documentElement.style.setProperty("--stage-h", h + "px");
+  }
+  window.addEventListener("resize", setStage);
+  window.addEventListener("load", setStage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setStage);
   function fillHome(profile, pubs, posts, projects) {
+    addHideBottom();
+    renderHeroFeatured(pubs, posts);
     const say = $("#say"); if (say) say.textContent = pick(profile.tagline);
     renderMetrics({ pubs: 0, cites: 0, h: 0, oa: 0, cpp: 0, i10: 0, g: 0, m: 0, app: 0, first: 0, intl: 0, cited: 0 });
     wireHomeTabs(profile.youtube && profile.youtube.channelId);
@@ -2355,6 +2402,7 @@ ${refsHtml}
     (PAGE === "home" || PAGE === "cv" || PAGE === "project") ? fetchJSON("projects").catch(() => ({ items: [] })) : Promise.resolve({ items: [] })])
     .then(([profile, pubs, posts, projects]) => {
       fillChrome(profile);
+      setStage();
       if (PAGE === "home") { fillHome(profile, pubs, posts, projects); fillPublications(profile, pubs, posts); }
       else if (PAGE === "about") fillAbout(profile);
       else if (PAGE === "cv") fillCV(profile, projects);

@@ -70,7 +70,7 @@ function initNetworkGraph(pubs, ROOT) {
 
   const color = d3.scaleOrdinal()
     .domain([0, 1, 2, 3, 4])
-    .range(["var(--navy)", "var(--mint)", "#4bc0c0", "#36a2eb", "var(--blue-600)"]);
+    .range(["#082316", "#9fc99a", "#5f9a5c", "#C48F3C", "#CC721E"]);
 
   // layout: graph on the left, list of top co-authors on the right (stacked on small screens)
   container.innerHTML = "";
@@ -81,7 +81,7 @@ function initNetworkGraph(pubs, ROOT) {
     container.parentElement.style.padding = "0";
     container.parentElement.style.overflow = "hidden";
     const header = container.parentElement.querySelector(".chart-header");
-    if (header) { header.style.padding = "1.35rem 1.6rem 0.7rem 1.6rem"; header.style.margin = "0"; }
+    if (header) { header.style.padding = "1rem 1.2rem 0.7rem 1.2rem"; header.style.margin = "0"; }
   }
   const layout = d3.select(container).append("div").attr("class", "net-layout");
   const host = layout.append("div").attr("class", "net-host").node();
@@ -166,9 +166,9 @@ function initNetworkGraph(pubs, ROOT) {
   // info box
   const infoBox = d3.select(host).append("div")
     .style("position", "absolute").style("top", "10px").style("right", "10px")
-    .style("background", "var(--bg)").style("padding", "1rem")
-    .style("border", "1px solid var(--line)").style("border-radius", "8px")
-    .style("font-size", "0.9rem").style("color", "var(--ink)").style("box-shadow", "var(--shadow)")
+    .style("background", "#fff").style("padding", "0.8rem 0.9rem")
+    .style("border", "1px solid var(--line)").style("border-radius", "6px")
+    .style("font-size", "0.78rem").style("color", "var(--ink)").style("box-shadow", "0 10px 24px -12px rgba(8,35,22,.4)")
     .style("opacity", "0").style("pointer-events", "none").style("max-width", "250px")
     .style("transition", "opacity 0.2s ease");
 
@@ -178,7 +178,7 @@ function initNetworkGraph(pubs, ROOT) {
       .filter((l) => l.source.id === d.id || l.target.id === d.id)
       .map((l) => ({ target: l.source.id === d.id ? l.target.id : l.source.id, value: l.value }))
       .sort((a, b) => b.value - a.value).slice(0, 3);
-    let html = `<strong style="font-size:1.1em;color:var(--navy)">${esc(d.id)}</strong><br/>`;
+    let html = `<strong style="font-size:1.1em;color:#082316">${esc(d.id)}</strong><br/>`;
     html += `<span style="color:var(--ink-2); display:block; margin: 0.5rem 0;">${TX.joint}: <b>${d.count}</b></span>`;
     if (connections.length > 0) {
       html += `<div style="font-size:0.8em; margin-top:0.5rem; border-top:1px solid var(--line); padding-top:0.5rem;">`;
@@ -196,8 +196,8 @@ function initNetworkGraph(pubs, ROOT) {
     .style("position", "absolute").style("bottom", "10px").style("right", "10px")
     .style("display", "flex").style("gap", "5px");
   const btn = (txt, label, fn) => controls.append("button").text(txt).attr("type", "button").attr("aria-label", label).attr("title", label)
-    .style("width", "30px").style("height", "30px").style("border", "1px solid var(--line)").style("border-radius", "4px")
-    .style("background", "var(--panel)").style("cursor", "pointer").on("click", fn);
+    .style("width", "30px").style("height", "30px").style("border", "1px solid var(--line)").style("border-radius", "6px")
+    .style("background", "#fff").style("cursor", "pointer").on("click", fn);
   btn("+", "Zoom in", () => svg.transition().duration(300).call(zoom.scaleBy, 1.5));
   btn("-", "Zoom out", () => svg.transition().duration(300).call(zoom.scaleBy, 0.75));
   btn("⟲", TX.reset, () => svg.transition().duration(300).call(zoom.transform, home));
@@ -222,15 +222,15 @@ function initNetworkGraph(pubs, ROOT) {
     const dot = (bg) => `<span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:${bg};"></span>`;
     d3.select(container.parentElement).append("div")
       .attr("class", "network-legend")
-      .style("background", "var(--bg)").style("padding", "0.8rem 1rem")
-      .style("border-top", "1px solid var(--line)").style("font-size", "0.85rem").style("color", "var(--ink-2)")
+      .style("background", "#fff").style("padding", "0.8rem 1rem")
+      .style("border-top", "1px solid var(--line)").style("font-size", "0.78rem").style("color", "var(--ink-2)")
       .html(`
         <div style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center;">
-          <div style="display:flex; align-items:center; gap:5px;">${dot("var(--navy)")} ${TX.main}</div>
-          <div style="display:flex; align-items:center; gap:5px;">${dot("var(--blue-600)")} ${TX.very} (&gt;10)</div>
-          <div style="display:flex; align-items:center; gap:5px;">${dot("#36a2eb")} ${TX.freq} (&ge;${freqThresh})</div>
-          <div style="display:flex; align-items:center; gap:5px;">${dot("#4bc0c0")} ${TX.med} (&ge;${medThresh})</div>
-          <div style="display:flex; align-items:center; gap:5px;">${dot("var(--mint)")} ${TX.occ}</div>
+          <div style="display:flex; align-items:center; gap:5px;">${dot("#082316")} ${TX.main}</div>
+          <div style="display:flex; align-items:center; gap:5px;">${dot("#CC721E")} ${TX.very} (&gt;10)</div>
+          <div style="display:flex; align-items:center; gap:5px;">${dot("#C48F3C")} ${TX.freq} (&ge;${freqThresh})</div>
+          <div style="display:flex; align-items:center; gap:5px;">${dot("#5f9a5c")} ${TX.med} (&ge;${medThresh})</div>
+          <div style="display:flex; align-items:center; gap:5px;">${dot("#9fc99a")} ${TX.occ}</div>
         </div>`);
   }
 
