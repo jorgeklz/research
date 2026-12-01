@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 162;
+  const VER = 163;
   // Si fetch falla (por ejemplo al abrir el HTML con doble clic, file://), se usa la copia embebida de los datos.
   let embedLoad = null;
   const fromEmbed = (name) => {
@@ -1435,8 +1435,11 @@ ${refsHtml}
     const pubTime = (post) => { const x = pubOf(post); if (!x) return NaN; const t = new Date(x.date || ""); return isNaN(t) ? (x.year ? new Date(x.year, 0, 1).getTime() : NaN) : t.getTime(); };
     let pool = all.filter((p) => pubTime(p) >= cutoff);
     if (pool.length < 4) pool = all.filter((p) => !isNaN(pubTime(p))).sort((a, b) => pubTime(b) - pubTime(a)).slice(0, 4);
+    // el primero es siempre el más reciente de la lista de publicaciones; los otros 3 al azar
+    const first = all.find((p) => pubTime(p) >= cutoff) || pool[0];
+    pool = pool.filter((p) => p !== first);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-    const items = pool.slice(0, 4);
+    const items = [first].concat(pool.slice(0, 3)).filter(Boolean);
     if (!items.length) { const h = document.getElementById("fhero"); if (h) h.hidden = true; return; }
     const L = es ? { play: "Leer el post", paper: "Ver publicación", segs: "Destacados" } : { play: "Read the post", paper: "View publication", segs: "Featured" };
     const nn = (n) => String(n).padStart(2, "0");

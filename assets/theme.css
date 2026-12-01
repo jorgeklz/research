@@ -95,7 +95,6 @@ body[data-page="home"] .home-metrics{margin:1.6rem 0 1.2rem}
 .home-sec-more{color:var(--leaf)}
 .v-node{border-left-color:rgba(8,35,22,.25)}
 .v-node::before{background:var(--amber);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(8,35,22,.35)}
-.live-dot{background:var(--amber)}
 
 /* ---- métricas (código original, solo estilo) ---- */
 .stat,.metrics-chart-card,.card,.panel{border-radius:6px;box-shadow:none}
@@ -203,8 +202,13 @@ a.tm-chip:hover{text-decoration:underline;text-underline-offset:3px;color:var(--
   .nav a.active{box-shadow:inset 3px 0 0 var(--amber)!important}
   body::before{background:
    linear-gradient(rgba(8,35,22,.6),rgba(8,35,22,0) 24%),
-   radial-gradient(420px 520px at 112% 30%,rgba(196,143,60,.95) 0%,rgba(196,143,60,.6) 35%,rgba(196,143,60,0) 75%),
+   radial-gradient(300px 380px at 128% 26%,rgba(196,143,60,.7) 0%,rgba(196,143,60,.35) 40%,rgba(196,143,60,0) 75%),
    radial-gradient(600px 420px at 55% 112%,rgba(65,106,61,.95) 0%,rgba(65,106,61,.5) 45%,rgba(65,106,61,0) 78%),
    linear-gradient(165deg,#082316 0%,#0d301d 55%,#082316 100%)}
 }
 .topbar{z-index:6}
+
+/* indicador "en vivo": punto y onda verdes, onda más grande */
+.live-dot{width:9px;height:9px;background:#2f9e5a;box-shadow:0 0 0 0 rgba(47,158,90,.5);animation:livePulseG 2s infinite}
+@keyframes livePulseG{0%{box-shadow:0 0 0 0 rgba(47,158,90,.5)}70%{box-shadow:0 0 0 11px rgba(47,158,90,0)}100%{box-shadow:0 0 0 0 rgba(47,158,90,0)}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none;box-shadow:0 0 0 4px rgba(47,158,90,.25)}}
