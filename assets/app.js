@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 163;
+  const VER = 164;
   // Si fetch falla (por ejemplo al abrir el HTML con doble clic, file://), se usa la copia embebida de los datos.
   let embedLoad = null;
   const fromEmbed = (name) => {
@@ -2419,6 +2419,14 @@ ${refsHtml}
     const toggle = () => a.classList.toggle("show", window.scrollY > 220);
     window.addEventListener("scroll", toggle, { passive: true });
     toggle();
+  })();
+  // menú móvil: se cierra al tocar fuera o con Escape
+  (function closeMenuOutside() {
+    const box = document.getElementById("nav-toggle"); if (!box) return;
+    const close = () => { box.checked = false; };
+    document.addEventListener("click", (e) => { if (box.checked && e.target !== box && !e.target.closest(".nav") && !e.target.closest(".nav-toggle")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    window.addEventListener("scroll", () => { if (box.checked) close(); }, { passive: true });
   })();
   syncTopbar(); initRails();
   Promise.all([fetchJSON("profile"), fetchJSON("publications"), fetchJSON("posts"),
