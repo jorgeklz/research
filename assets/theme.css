@@ -275,3 +275,8 @@ body:not([data-page="home"]) .page-banner-t,.page-banner-sub{color:#fff}
 .site-foot,.site-foot p,.site-foot span,.site-foot li,.foot-meta,.foot-meta a,.foot-meta a:hover,.site-foot a,.site-foot .socials a,.site-foot .socials a:hover{color:#fff}
 .site-foot svg{color:#fff;stroke:currentColor}
 .site-foot svg[fill]:not([fill="none"]){fill:currentColor}
+
+/* móvil: el menú desplegable es un panel blanco, sus textos e iconos se quedan oscuros */
+@media (max-width:760px){
+  .nav a,.nav a:hover,.nav a.active{color:var(--forest)}
+}
