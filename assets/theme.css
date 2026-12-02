@@ -293,3 +293,12 @@ body:not([data-page="home"]) .page-banner-t,.page-banner-sub{color:#fff}
 @media (hover:none){
   .pub-menu.is-set:hover{background-color:transparent}
 }
+
+/* corrección: el atajo "background" del filtro seleccionado reiniciaba la repetición y la flecha se repetía en zigzag */
+.pub-menu.is-set{background-repeat:no-repeat;background-position:right .1rem center;background-size:10px 6px}
+@media (max-width:760px){
+  .pub-menu.is-set,.pub-menu.is-set:hover,.pub-menu.is-set:focus,.pub-menu.is-set:active{background-repeat:no-repeat;background-position:right .1rem center;background-size:10px 6px}
+  .pub-tag,.pub-tag:hover,.pub-tag:active,.pub-tag:focus{background:var(--forest);color:#fff;border:0;border-radius:999px;padding:.3rem .8rem;box-shadow:none}
+  .pub-tag svg,.pub-tag span{color:#fff}
+  #pub-clear,#pub-clear:hover{color:var(--forest)}
+}
