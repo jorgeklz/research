@@ -20,7 +20,7 @@ body::before,body::after{content:"";position:absolute;left:0;right:0;top:0;heigh
 body::before{
   background:
    linear-gradient(rgba(11,45,27,.6),rgba(11,45,27,0) 24%),
-   radial-gradient(660px 600px at 104% 34%,rgba(217,166,82,1) 0%,rgba(217,166,82,.78) 30%,rgba(217,166,82,0) 72%),
+   radial-gradient(760px 600px at 100% 40%,rgba(78,122,74,.8) 0%,rgba(78,122,74,.42) 45%,rgba(78,122,74,0) 78%),
    radial-gradient(900px 560px at 58% 112%,rgba(78,122,74,.95) 0%,rgba(78,122,74,.55) 45%,rgba(78,122,74,0) 78%),
    radial-gradient(640px 520px at 2% 90%,rgba(78,122,74,.45),rgba(78,122,74,0) 72%),
    linear-gradient(165deg,#0B2D1B 0%,#0d301d 55%,#0B2D1B 100%)}
@@ -152,7 +152,7 @@ a.tm-chip:hover{text-decoration:underline;text-underline-offset:3px;color:var(--
 /* pie de página con el mismo degradado y grano del escenario */
 .site-foot{position:relative;overflow:hidden;border-top:0;
   background:
-   radial-gradient(520px 320px at 96% 110%,rgba(217,166,82,.95) 0%,rgba(217,166,82,.5) 40%,rgba(217,166,82,0) 75%),
+   radial-gradient(520px 320px at 96% 110%,rgba(78,122,74,.85) 0%,rgba(78,122,74,.4) 45%,rgba(78,122,74,0) 78%),
    radial-gradient(700px 300px at 50% 130%,rgba(78,122,74,.9) 0%,rgba(78,122,74,.45) 50%,rgba(78,122,74,0) 80%),
    linear-gradient(165deg,#0B2D1B 0%,#0d301d 55%,#0B2D1B 100%)}
 .site-foot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;mix-blend-mode:overlay;
@@ -202,7 +202,7 @@ a.tm-chip:hover{text-decoration:underline;text-underline-offset:3px;color:var(--
   .nav a.active{font-weight:700}
   body::before{background:
    linear-gradient(rgba(11,45,27,.6),rgba(11,45,27,0) 24%),
-   radial-gradient(300px 380px at 128% 26%,rgba(217,166,82,.7) 0%,rgba(217,166,82,.35) 40%,rgba(217,166,82,0) 75%),
+   radial-gradient(300px 380px at 128% 26%,rgba(78,122,74,.7) 0%,rgba(78,122,74,.35) 40%,rgba(78,122,74,0) 75%),
    radial-gradient(600px 420px at 55% 112%,rgba(78,122,74,.95) 0%,rgba(78,122,74,.5) 45%,rgba(78,122,74,0) 78%),
    linear-gradient(165deg,#0B2D1B 0%,#0d301d 55%,#0B2D1B 100%)}
 }
@@ -270,3 +270,8 @@ a.tm-chip:hover{text-decoration:underline;text-underline-offset:3px;color:var(--
 body:not([data-page="home"]) .page-banner-t,.page-banner-sub{color:#fff}
 .breadcrumb,.breadcrumb a,.breadcrumb a:hover,.breadcrumb .bc-cur{color:#fff}
 .breadcrumb .bc-sep{color:rgba(255,255,255,.7)}
+
+/* pie de página: textos e iconos en blanco */
+.site-foot,.site-foot p,.site-foot span,.site-foot li,.foot-meta,.foot-meta a,.foot-meta a:hover,.site-foot a,.site-foot .socials a,.site-foot .socials a:hover{color:#fff}
+.site-foot svg{color:#fff;stroke:currentColor}
+.site-foot svg[fill]:not([fill="none"]){fill:currentColor}
