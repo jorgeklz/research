@@ -280,3 +280,16 @@ body:not([data-page="home"]) .page-banner-t,.page-banner-sub{color:#fff}
 @media (max-width:760px){
   .nav a,.nav a:hover,.nav a.active{color:var(--forest)}
 }
+
+/* móvil: filtros de publicaciones. El seleccionado queda claro, con texto verde y subrayado ámbar, sin relleno oscuro ni naranja pegado tras tocar */
+@media (max-width:760px){
+  .pub-menu.is-set,.pub-menu.is-set:hover,.pub-menu.is-set:focus,.pub-menu.is-set:active{background-color:transparent;color:var(--forest);border-color:transparent;border-bottom:2px solid var(--amber);font-weight:700;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' stroke='%230B2D1B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")}
+  .pub-menu,.pub-menu:hover,.pub-menu:focus{background-color:transparent;color:var(--forest)}
+  .filters button:hover,.filters button:active,.filters button:focus{background:none;color:var(--ink-2);border-color:var(--line-2)}
+  .filters button.on,.filters button.on:hover,.filters button.on:focus,.filters button.on:active{background:none;color:var(--forest);border-color:var(--amber);font-weight:700;box-shadow:inset 0 -2px 0 var(--amber)}
+  .rl-ax .filters button.on,.rl-ax .filters button.on:hover{box-shadow:none;border:0;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:4px}
+}
+@media (hover:none){
+  .pub-menu.is-set:hover{background-color:transparent}
+}
