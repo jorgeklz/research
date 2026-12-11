@@ -1,7 +1,7 @@
 // Network-first service worker: pages and data are always fresh when online,
 // and the last good copy is served when the visitor is offline.
 // Bump CACHE_NAME to drop every older cache.
-const CACHE_NAME = 'jorge-v17';
+const CACHE_NAME = 'jorge-v20';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
