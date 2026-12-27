@@ -1224,8 +1224,10 @@ a.tm-chip:hover .tm-li { transform: scale(1.12); color: var(--blue); }
 /* publication rows: Q1, citations and the explanatory post stand out */
 .pr-q { font-weight: 700; color: var(--ink-2); }
 .pr-q.q-Q1 { color: #fff; background: var(--green-900); padding: .02rem .4rem; border-radius: 4px; letter-spacing: .02em; }
-.pr-c { display: inline-flex; align-items: center; gap: .25rem; font-weight: 700; color: var(--blue-700); }
-.pr-c svg { width: 13px; height: 13px; color: var(--blue); }
+.proj-rk .pr-c { font-size: .92em; line-height: 1.25; vertical-align: baseline; }
+.pr-c { display: inline-flex; align-items: center; gap: .25rem; padding: 0 .4rem; border-radius: 4px; white-space: nowrap; font-weight: 700; color: var(--green-900); border: 1px solid color-mix(in srgb, var(--green-900) 40%, transparent); background: color-mix(in srgb, var(--green-900) 6%, transparent); }
+.pr-c.pr-cs { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 18%, transparent); }
+.pr-c svg { width: 12px; height: 12px; color: currentColor; }
 .proj-ri .pr-ls a.pr-post { font-size: var(--fs-sm); font-weight: 700; color: var(--green-900); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .proj-ri .pr-ls a.pr-post:hover { color: var(--blue-600); }
 /* topics pager */

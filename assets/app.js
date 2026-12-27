@@ -193,7 +193,7 @@
   const pick = (v) => (v && typeof v === "object" && (v.en || v.es) ? (v[LANG] || v.en || v.es) : v);
   const normDoi = (d) => (d || "").toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
 
-  const VER = 166;
+  const VER = 167;
   // Si fetch falla (por ejemplo al abrir el HTML con doble clic, file://), se usa la copia embebida de los datos.
   let embedLoad = null;
   const fromEmbed = (name) => {
@@ -634,8 +634,8 @@ ${refsHtml}
     const parts = [esc(typeLabel(p.type)), venue ? esc(venue) : "",
       p.quartile ? `<b class="pr-q q-${esc(p.quartile)}">${esc(p.quartile)}</b>` : "",
       p.openAccess ? esc(T.openAccess) : "",
-      typeof p.citations === "number" && p.citations > 0 ? `<span class="pr-c">${ICON.mCite}${esc(T.citedByOpenAlex(p.citations))}</span>` : "",
-      typeof p.scholarCitations === "number" && p.scholarCitations > 0 ? `<span class="pr-c">${ICON.mCite}${esc(T.citedByScholar(p.scholarCitations))}</span>` : ""].filter(Boolean);
+      typeof p.citations === "number" && p.citations > 0 ? `<span class="pr-c pr-co">${ICON.mCite}${esc(T.citedByOpenAlex(p.citations))}</span>` : "",
+      typeof p.scholarCitations === "number" && p.scholarCitations > 0 ? `<span class="pr-c pr-cs">${ICON.mCite}${esc(T.citedByScholar(p.scholarCitations))}</span>` : ""].filter(Boolean);
     el.innerHTML = `${doiURL ? `<a href="${doiURL}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="proj-rt">${esc(p.title)}</span>`}
       <div class="proj-rk">${PUB_ICO[p.type] || PUB_ICO.journal}<span>${parts.join(" · ")}</span></div>
       ${p.authors && p.authors.length ? `<div class="pr-au">${boldSelf(p.authors)}</div>` : ""}
