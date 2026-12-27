@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-27",
   "items": [
     {
       "id": "risei2026-datamining-ml-book",
@@ -430,7 +430,7 @@
       ],
       "pages": "4900-4905",
       "citations": 0,
-      "scholarCitations": 0
+      "scholarCitations": 1
     },
     {
       "id": "computation2025-dropout",
@@ -454,7 +454,7 @@
         "review"
       ],
       "citations": 3,
-      "scholarCitations": 28
+      "scholarCitations": 32
     },
     {
       "id": "ici2st2025-population",
@@ -521,7 +521,7 @@
         "social-media"
       ],
       "citations": 9,
-      "scholarCitations": 20
+      "scholarCitations": 21
     },
     {
       "id": "hbet2024-applab",
@@ -563,7 +563,7 @@
         "review"
       ],
       "citations": 7,
-      "scholarCitations": 16
+      "scholarCitations": 17
     },
     {
       "id": "rte2024-law",
@@ -656,7 +656,7 @@
       ],
       "pages": "e26444",
       "citations": 0,
-      "scholarCitations": 20
+      "scholarCitations": 22
     },
     {
       "id": "icedeg2024-stress",
@@ -679,7 +679,7 @@
         "machine-learning"
       ],
       "citations": 0,
-      "scholarCitations": 12
+      "scholarCitations": 11
     },
     {
       "id": "stsa2023-ga-emergency",
@@ -774,7 +774,7 @@
         "recommender-systems",
         "review"
       ],
-      "scholarCitations": 20
+      "scholarCitations": 22
     },
     {
       "id": "cienciamatria2023-busuu",
@@ -986,7 +986,7 @@
         "dataset"
       ],
       "citations": 20,
-      "scholarCitations": 27
+      "scholarCitations": 29
     },
     {
       "id": "opinion-and-sentiment-analysis-of-twitte-2021",
@@ -1158,7 +1158,7 @@
         "bioinformatics"
       ],
       "citations": 14,
-      "scholarCitations": 15,
+      "scholarCitations": 16,
       "postId": "post-ijms2020-tgct-genetics"
     },
     {
@@ -1201,7 +1201,7 @@
         "nlp",
         "machine-learning"
       ],
-      "scholarCitations": 38
+      "scholarCitations": 39
     },
     {
       "id": "gene-expression-of-genes-for-tumour-mark-2019",
@@ -1299,7 +1299,7 @@
         "dataset"
       ],
       "citations": 96,
-      "scholarCitations": 176,
+      "scholarCitations": 181,
       "postId": "post-dib2019-rocole-coffee"
     },
     {
@@ -1384,7 +1384,7 @@
         "education",
         "higher-education"
       ],
-      "scholarCitations": 6
+      "scholarCitations": 7
     },
     {
       "id": "propuesta-metodol-gica-para-proyectos-de-2018",
@@ -1403,7 +1403,7 @@
         "education",
         "higher-education"
       ],
-      "scholarCitations": 19
+      "scholarCitations": 20
     },
     {
       "id": "unsupervised-pattern-recognition-for-geo-2018",
